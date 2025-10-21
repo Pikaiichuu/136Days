@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kai Menggabut</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0396c7; /* Solid blue background */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        /* Delay page styling */
+        .delay-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .countdown {
+            font-size: 48px;
+            font-weight: bold;
+            color: #000080;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #000080; /* Navy for headings */
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; /* Full height for centering */
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 200px; /* Fixed width for inputs */
+        }
+        button {
+            background: #000080; /* Navy */
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0000cd; /* Medium blue for hover */
+        }
+        .letter {
+            background: #e3f2fd; /* Light blue background for letter */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .photos img {
+            width: 200px;
+            height: 200px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+        /* typing cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #000080;
+            margin-left: 6px;
+            vertical-align: bottom;
+            animation: blink 1s steps(1) infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="yung%20kai%20-%20blue%20(Lyrics).mp3" type="audio/mpeg"> <!-- or rename file to yung_kai_blue.mp3 and use that -->
+    </audio>
+
+    <div class="container">
+        <!-- Page 1: Login (Centered and Stacked) -->
+        <div id="page1" class="page active">
+            <div class="login-form">
+                <input type="text" id="nameInput" placeholder="Your Name">
+                <input type="password" id="passwordInput" placeholder="Enter password">
+                <button onclick="checkLogin()">Continue</button>
+                <button id="playBtn" onclick="tryPlay()">Play Music</button>
+                <p id="error" style="color: rgb(0, 0, 0); display: none;">Lololo kok salah, ulangi yaa</p>
+            </div>
+        </div>
+
+        <!-- Delay / Transition Page (shown before the short letter) -->
+        <div id="pageDelay" class="page delay-page">
+            <div>
+                <h2>Wait a moment...</h2>
+                <div id="countdown" class="countdown">3</div>
+            </div>
+        </div>
+
+        <!-- Page 2: Short Letter -->
+        <div id="page2" class="page">
+            <h2>Pesan singkat buat kamu nihh</h2>
+            <!-- letter will be typed into this container -->
+            <div class="letter" id="typedLetter"></div>
+            <!-- hidden template with full paragraphs -->
+            <template id="letterTemplate">
+                <p>Halooo cece,</p>
+                <p>Ga kerasa yaa udah 136 hari semenjak kita pertama kenalan, dan... sudah 140 hari sejak aku tertarik sama kamu. Aneh kan? ga kebalik kok itu tapi, aku emang sudah tertarik sama kamu sejak pertama lihat... Tapi karena yang kamu cari anak UNESA jadi aku ga berani hit, tapi pas kamu hit aku duluan karena Roblox itu aku seneng banget makanya langsung aku chat duluan. Jujur aku gatau kenapa aku bikin ini, tapi terimakasih sudah mau kenal sama aku Devinn!</p>
+                <p>Soon to be jamet Bandung,<br>Kai</p>
+            </template>
+            <button onclick="nextPage(3)">Next</button>
+        </div>
+
+        <!-- Page 3: Group Photo Collection -->
+        <div id="page3" class="page">
+            <h2>Mabar Momeng</h2>
+            <div class="photos">
+                <img src="Robelok 1.jpg" alt="Couple Photo 1">
+                <img src="Robelok 2.jpg" alt="Couple Photo 2">
+                <img src="Robelok 3.jpg" alt="Couple Photo 3">
+                <img src="Robelok 4.jpg" alt="Couple Photo 4">
+                <img src="Robelok 5.jpg" alt="Couple Photo 5">
+                <img src="Robelok 6.jpg" alt="Couple Photo 6">
+            </div>
+            <div>
+                <button onclick="nextPage(4)">More Photos →</button>
+            </div>
+        </div>
+        
+        <!-- Page 4: More Photos -->
+        <div id="page4" class="page">
+            <h2>Prat 2</h2>
+            <div class="photos">
+                <img src="Robelok 7.jpg" alt="Couple Photo 7">
+                <img src="Robelok 8.jpg" alt="Couple Photo 8">
+                <img src="Robelok 9.jpg" alt="Couple Photo 9">
+                <img src="Robelok 10.jpg" alt="Couple Photo 10">
+                <img src="Robelok 11.jpg" alt="Couple Photo 11">
+                <img src="Robelok 12.jpg" alt="Couple Photo 12">
+            </div>
+            <div>
+                <button onclick="nextPage(3)">← Back</button>
+                <button onclick="nextPage(5)">Next →</button>
+            </div>
+        </div>
+        
+        <!-- Page 5: Final Photo Set / Gallery End -->
+        <div id="page5" class="page">
+            <h2>Dan yap</h2>
+            <div class="photos">
+                <img src="Robelok 13.jpg" alt="Couple Photo 13">
+                <img src="Robelok 14.jpg" alt="Couple Photo 14">
+                <img src="Robelok 15.jpg" alt="Couple Photo 15">
+                <img src="Robelok 16.jpg" alt="Couple Photo 16">
+                <img src="Robelok 17.jpg" alt="Couple Photo 17">
+                <img src="Robelok 18.jpg" alt="Couple Photo 18">
+            </div>
+            <div>
+                <button onclick="nextPage(4)">← Back</button>
+                <button onclick="nextPage(6)">Last Message →</button>
+            </div>
+        </div>
+        
+        <!-- Page 6: Goodbye Message with GIF/Video -->
+        <div id="page6" class="page">
+            <h2>Selesai</h2>
+            <div class="letter" style="background: transparent; box-shadow: none;">
+                <!-- Use <video> for MP4. Use muted to allow autoplay, or remove muted and provide controls so user can start audio. -->
+                <video autoplay loop muted playsinline style="max-width:90%; height:auto; border-radius:12px;">
+                    <source src="Pingu%20Melet.mp4" type="video/mp4">
+                    <!-- Or rename file to Pingu_Melet.mp4 and use that: src="Pingu_Melet.mp4" -->
+                    Your browser does not support the video tag.
+                </video>
+                 <p style="margin-top:16px;">Aku bikin ini dari awal lo, ide ku sendiri tapi debuggingnya masih dibantu AI si beberapa. Ripiw pake vid reaction dong kak.</p>
+            </div>
+            <div>
+                <button onclick="nextPage(1)">Restart</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Correct name and anniversary date (customize these!)
+        const correctName = "Devin"; // Replace with the partner's name
+        const correctPassword = "10082025"; // Replace with the correct password
+        // const correctAnniv = "10082025"; // Replace with YYYY-MM-DD format of your anniversary start date
+
+        function checkLogin() {
+            const name = document.getElementById('nameInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            const error = document.getElementById('error');
+
+            if (name.toLowerCase() === correctName.toLowerCase() && password === correctPassword) {
+                // show delay page for 3 seconds, then go to page 2
+                showDelay(3, 2);
+                error.style.display = 'none';
+            } else {
+                error.style.display = 'block';
+            }
+        }
+
+        // show a delay page with countdown then navigate to target page
+        function showDelay(seconds, targetPage) {
+            const delayEl = document.getElementById('pageDelay');
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            delayEl.classList.add('active');
+            const countdownEl = document.getElementById('countdown');
+            let s = seconds;
+            countdownEl.textContent = s;
+            const iv = setInterval(() => {
+                s--;
+                if (s <= 0) {
+                    clearInterval(iv);
+                    nextPage(targetPage);
+                } else {
+                    countdownEl.textContent = s;
+                }
+            }, 1000);
+        }
+
+        async function nextPage(pageNum) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            // Show target page
+            const target = document.getElementById('page' + pageNum);
+            if (!target) return;
+            target.classList.add('active');
+            // start typing when opening the letter page (page 2)
+            if (pageNum === 2) {
+                startTypingLetter();
+            }
+        }
+
+        // Typing animation for Page 2 letter
+        let typingInProgress = false;
+        async function startTypingLetter() {
+            const container = document.getElementById('typedLetter');
+            const tpl = document.getElementById('letterTemplate');
+            if (!container || !tpl) return;
+            // Reset and get paragraphs
+            container.innerHTML = '';
+            const paras = Array.from(tpl.content.querySelectorAll('p')).map(p => p.innerHTML.replace(/<br\s*\/?>/gi, '\n'));
+            typingInProgress = true;
+            const typeSpeed = 30; // ms per character
+            for (let i = 0; i < paras.length && typingInProgress; i++) {
+                const pText = paras[i];
+                const pEl = document.createElement('p');
+                container.appendChild(pEl);
+                // type characters, preserving existing line breaks as <br>
+                for (let j = 0; j <= pText.length; j++) {
+                    pEl.innerHTML = escapeHtml(pText.slice(0, j)).replace(/\n/g, '<br>');
+                    // add cursor
+                    if (!pEl.querySelector('.typing-cursor')) {
+                        const cursor = document.createElement('span');
+                        cursor.className = 'typing-cursor';
+                        pEl.appendChild(cursor);
+                    }
+                    await wait(typeSpeed);
+                }
+                // remove cursor after paragraph done
+                const cursorEl = pEl.querySelector('.typing-cursor');
+                if (cursorEl) cursorEl.remove();
+                await wait(200); // small pause between paragraphs
+            }
+            typingInProgress = false;
+        }
+
+        function wait(ms) {
+            return new Promise(res => setTimeout(res, ms));
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function tryPlay() {
+            const audio = document.getElementById('bgMusic');
+            audio.play().then(() => {
+                document.getElementById('playBtn').style.display = 'none';
+            }).catch(err => {
+                console.log('Playback failed:', err);
+                alert('Autoplay blocked — click Play button again or check console for details.');
+            });
+        }
+
+        // Optionally attempt to autoplay and fall back to showing play button
+        window.addEventListener('load', () => {
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(() => {
+                document.getElementById('playBtn').style.display = 'inline-block';
+            });
+        });
+
+        // Countdown logic for delay page
+        let countdownTimer;
+        function startCountdown(duration) {
+            let timer = duration, seconds;
+            const countdownElement = document.getElementById('countdown');
+            countdownTimer = setInterval(() => {
+                seconds = parseInt(timer % 60, 10);
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                countdownElement.textContent = seconds;
+
+                if (--timer < 0) {
+                    clearInterval(countdownTimer);
+                    nextPage(2); // Go to the letter page after countdown
+                }
+            }, 1000);
+        }
+
+        // Start the countdown when the delay page is shown
+        document.getElementById('pageDelay').addEventListener('animationend', () => {
+            startCountdown(3);
+        });
+    </script>
+</body>
+</html>
